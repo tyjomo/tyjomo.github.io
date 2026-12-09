@@ -999,34 +999,131 @@ model &lt;- trail_data %&gt;%
                 </tbody>
               </table>
             </div>
+            <div class="border-t border-borderCrisp bg-alabaster px-5 py-2 font-mono text-[11px] text-inkSecondary">
+              Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+            </div>
           </div>
 
-          <!-- Route Type & Feature Contrasts Cards -->
-          <div class="grid gap-6 md:grid-cols-2">
-            <div class="rounded-xl border border-borderCrisp bg-alabaster p-6">
-              <h3 class="font-heading text-base font-bold text-inkPrimary">Route Type Comparisons (Tukey-Adjusted)</h3>
-              <p class="mt-2 text-sm leading-relaxed text-inkSecondary">
-                Holding identical trail profiles constant, <strong class="text-inkPrimary">point-to-point</strong> trails earn an expected <strong class="text-brandPrimary">4.50</strong> out of 5, outperforming <strong class="text-inkPrimary">loop</strong> trails (<strong class="text-brandPrimary">4.29</strong>) and <strong class="text-inkPrimary">out-and-back</strong> trails (<strong class="text-brandPrimary">4.21</strong>).
-              </p>
-              <ul class="mt-4 space-y-2 border-t border-borderCrisp pt-3 text-xs text-inkSecondary">
-                <li class="flex justify-between"><span>loop − out and back:</span> <span class="font-mono font-semibold text-inkPrimary">+0.0803 (p = 0.0208)</span></li>
-                <li class="flex justify-between"><span>point to point − loop:</span> <span class="font-mono font-semibold text-brandPrimary">+0.2096 (p = 0.0045)</span></li>
-                <li class="flex justify-between"><span>point to point − out and back:</span> <span class="font-mono font-semibold text-brandPrimary">+0.2899 (p &lt; 0.0001)</span></li>
-              </ul>
+          <!-- Interaction Plot: emmip(model, has_views ~ route_type, type="response") -->
+          <div class="overflow-hidden rounded-xl border border-borderCrisp bg-canvas shadow-sm">
+            <div class="border-b border-borderCrisp bg-alabaster px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-heading text-sm font-bold text-inkPrimary">Interaction Plot: <code class="font-mono text-xs text-brandPrimary">has_views ~ route_type</code></h3>
+              <span class="font-mono text-xs text-inkSecondary">emmip(model, has_views ~ route_type, type="response")</span>
             </div>
-
-            <div class="rounded-xl border border-borderCrisp bg-alabaster p-6">
-              <h3 class="font-heading text-base font-bold text-inkPrimary">Feature Contrasts (Waterfalls, Wildlife &amp; Views)</h3>
-              <p class="mt-2 text-sm leading-relaxed text-inkSecondary">
-                The interaction between route type and views was not statistically significant overall (α = 0.05, p = 0.0767), while conditional contrasts show where specific features drive ratings:
+            <div class="p-5 sm:p-6">
+              <img
+                src="Project-6-hiking_files/figure-html/unnamed-chunk-4-1.png"
+                alt="Interaction plot from R showing linear predictions of average_rating across route_type by has_views"
+                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                class="mx-auto max-w-full h-auto rounded-lg border border-borderCrisp"
+              />
+              <div class="hidden rounded-lg border border-dashed border-borderCrisp bg-alabaster p-6 text-center text-xs text-inkSecondary">
+                R Plot Image: <code class="font-mono text-brandPrimary">Project-6-hiking_files/figure-html/unnamed-chunk-4-1.png</code> (place the <code class="font-mono">Project-6-hiking_files</code> folder next to <code class="font-mono">index.html</code> to display).
+              </div>
+              <p class="mt-3 text-xs leading-relaxed text-inkSecondary">
+                The interaction between route type and having views was not statistically significant (α = 0.05, p = 0.0767). Whether a trail has views affects its rating similarly across route types, though note the crossing lines near point-to-point trails which hints at a slight interaction.
               </p>
-              <ul class="mt-4 space-y-2 border-t border-borderCrisp pt-3 text-xs text-inkSecondary">
-                <li class="flex justify-between"><span>Waterfalls (TRUE vs. FALSE):</span> <span class="font-mono font-semibold text-brandPrimary">+0.0631 (p = 0.0091)</span></li>
-                <li class="flex justify-between"><span>Wildlife (TRUE vs. FALSE):</span> <span class="font-mono text-inkSecondary">+0.0140 (p = 0.4706)</span></li>
-                <li class="flex justify-between"><span>Views on Out-and-Back Trails:</span> <span class="font-mono font-semibold text-brandPrimary">+0.1532 (p &lt; 0.0001)</span></li>
-                <li class="flex justify-between"><span>Views on Loop Trails:</span> <span class="font-mono text-inkSecondary">+0.0768 (p = 0.0983)</span></li>
-                <li class="flex justify-between"><span>Views on Point-to-Point Trails:</span> <span class="font-mono text-inkSecondary">−0.1117 (p = 0.3571)</span></li>
-              </ul>
+            </div>
+          </div>
+
+          <!-- Full R Console Outputs: emmeans(route_type) & Tukey Pairwise Contrasts -->
+          <div class="overflow-hidden rounded-xl border border-borderCrisp bg-alabaster">
+            <div class="flex items-center justify-between border-b border-borderCrisp bg-slateSurface px-4 py-2.5">
+              <span class="font-mono text-xs font-semibold text-brandPrimary">R Code &amp; Output • Route Type emmeans &amp; Tukey Pairwise Contrasts</span>
+              <button
+                onclick="copyCodeSnippet('code-route-emmeans')"
+                class="rounded-md border border-borderCrisp bg-canvas px-2.5 py-1 text-xs font-medium text-inkSecondary hover:border-brandPrimary hover:text-brandPrimary"
+              >
+                Copy Block
+              </button>
+            </div>
+            <pre id="code-route-emmeans" class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-inkPrimary"><code>&gt; emmeans(model, specs = ~ route_type)
+NOTE: Results may be misleading due to involvement in interactions
+
+ route_type     emmean     SE   df lower.CL upper.CL
+ loop             4.29 0.0325 3128     4.23     4.36
+ out and back     4.21 0.0307 3128     4.15     4.27
+ point to point   4.50 0.0658 3128     4.37     4.63
+
+Results are averaged over the levels of: park_name, has_waterfall, has_wildlife, has_views 
+Confidence level used: 0.95 
+
+&gt; emmeans(model, specs = pairwise ~ route_type, adjust = "tukey")
+$contrasts
+ contrast                      estimate     SE   df t.ratio p.value
+ loop - out and back             0.0803 0.0301 3128   2.671  0.0208
+ loop - point to point          -0.2096 0.0663 3128  -3.162  0.0045
+ out and back - point to point  -0.2899 0.0650 3128  -4.459 &lt;0.0001
+
+Results are averaged over the levels of: park_name, has_waterfall, has_wildlife, has_views 
+P value adjustment: tukey method for comparing a family of 3 estimates</code></pre>
+            <div class="border-t border-borderCrisp bg-canvas px-5 py-3.5 text-sm leading-relaxed text-inkSecondary">
+              If two trails share identical profiles, the model expects a <strong class="text-inkPrimary">loop</strong> trail to gain a rating of <strong class="text-brandPrimary">4.29</strong> out of 5 while <strong class="text-inkPrimary">out-and-back</strong> trails are expected to get <strong class="text-brandPrimary">4.21</strong> (a statistically significant difference of 0.08, p = 0.0208). However, <strong class="text-inkPrimary">point-to-point</strong> trails are the crowd favorite at <strong class="text-brandPrimary">4.50</strong>.
+            </div>
+          </div>
+
+          <!-- Full R Console Outputs: has_waterfall, has_wildlife, and has_views | route_type -->
+          <div class="overflow-hidden rounded-xl border border-borderCrisp bg-alabaster">
+            <div class="flex items-center justify-between border-b border-borderCrisp bg-slateSurface px-4 py-2.5">
+              <span class="font-mono text-xs font-semibold text-brandPrimary">R Code &amp; Output • Trail Features (Waterfalls, Wildlife &amp; Views)</span>
+              <button
+                onclick="copyCodeSnippet('code-feature-emmeans')"
+                class="rounded-md border border-borderCrisp bg-canvas px-2.5 py-1 text-xs font-medium text-inkSecondary hover:border-brandPrimary hover:text-brandPrimary"
+              >
+                Copy Block
+              </button>
+            </div>
+            <pre id="code-feature-emmeans" class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-inkPrimary"><code>&gt; emmeans(model, specs = pairwise ~ has_waterfall)
+$emmeans
+ has_waterfall emmean     SE   df lower.CL upper.CL
+ FALSE           4.30 0.0310 3128     4.24     4.37
+  TRUE           4.37 0.0378 3128     4.29     4.44
+
+$contrasts
+ contrast     estimate     SE   df t.ratio p.value
+ FALSE - TRUE  -0.0631 0.0242 3128  -2.611  0.0091
+
+&gt; emmeans(model, specs = pairwise ~ has_wildlife)
+$emmeans
+ has_wildlife emmean     SE   df lower.CL upper.CL
+ FALSE          4.33 0.0343 3128     4.26     4.40
+  TRUE          4.34 0.0334 3128     4.28     4.41
+
+$contrasts
+ contrast     estimate     SE   df t.ratio p.value
+ FALSE - TRUE   -0.014 0.0194 3128  -0.722  0.4706
+
+&gt; emmeans(model, specs = pairwise ~ has_views | route_type)
+$emmeans
+route_type = loop:
+ has_views emmean     SE   df lower.CL upper.CL
+ FALSE       4.25 0.0485 3128     4.16     4.35
+  TRUE       4.33 0.0290 3128     4.27     4.39
+
+route_type = out and back:
+ has_views emmean     SE   df lower.CL upper.CL
+ FALSE       4.14 0.0433 3128     4.05     4.22
+  TRUE       4.29 0.0275 3128     4.24     4.34
+
+route_type = point to point:
+ has_views emmean     SE   df lower.CL upper.CL
+ FALSE       4.56 0.1200 3128     4.32     4.79
+  TRUE       4.45 0.0398 3128     4.37     4.53
+
+$contrasts
+route_type = loop:
+ contrast     estimate     SE   df t.ratio p.value
+ FALSE - TRUE  -0.0768 0.0464 3128  -1.653  0.0983
+
+route_type = out and back:
+ contrast     estimate     SE   df t.ratio p.value
+ FALSE - TRUE  -0.1532 0.0389 3128  -3.941 &lt;0.0001
+
+route_type = point to point:
+ contrast     estimate     SE   df t.ratio p.value
+ FALSE - TRUE   0.1117 0.1210 3128   0.921  0.3571</code></pre>
+            <div class="border-t border-borderCrisp bg-canvas px-5 py-3.5 text-sm leading-relaxed text-inkSecondary">
+              A hike with a <strong class="text-inkPrimary">waterfall</strong> scores <strong class="text-brandPrimary">0.0631 higher</strong> than hikes without waterfalls (p = 0.0091). Having <strong class="text-inkPrimary">wildlife</strong> is not statistically significant (p = 0.4706), and having <strong class="text-inkPrimary">views</strong> is only statistically significant on <strong class="text-inkPrimary">out-and-back</strong> hikes, where views increase expected ratings by <strong class="text-brandPrimary">0.1532</strong> (p &lt; 0.0001).
             </div>
           </div>
         </div>
@@ -1056,6 +1153,25 @@ model &lt;- trail_data %&gt;%
             Some National Parks earn noticeably higher ratings than others even when holding trail features constant. Out of all 58 parks, <strong class="text-inkPrimary">Fort Pickens National Park</strong> has the highest expected rating at <strong class="text-brandPrimary">4.80</strong> out of 5—though with only two rated hikes in the dataset, its estimate carries a small-sample caveat.
           </p>
 
+          <!-- R Code for Park Ranking Table -->
+          <div class="overflow-hidden rounded-xl border border-borderCrisp bg-alabaster">
+            <div class="flex items-center justify-between border-b border-borderCrisp bg-slateSurface px-4 py-2.5">
+              <span class="font-mono text-xs font-semibold text-brandPrimary">R Code • National Park Expected Ratings Ranking</span>
+              <button
+                onclick="copyCodeSnippet('code-park-emmeans')"
+                class="rounded-md border border-borderCrisp bg-canvas px-2.5 py-1 text-xs font-medium text-inkSecondary hover:border-brandPrimary hover:text-brandPrimary"
+              >
+                Copy R Code
+              </button>
+            </div>
+            <pre id="code-park-emmeans" class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-inkPrimary"><code>emmeans &lt;- emmeans(model, specs = ~ park_name) %&gt;%
+    as.data.frame() %&gt;%
+    arrange(desc(emmean)) %&gt;%
+    select(-SE, -df, -lower.CL, -upper.CL) %&gt;%
+    rename("Expected Rating" = emmean, "Park Name" = park_name)
+emmeans</code></pre>
+          </div>
+
           <!-- Scrollable Ranked Table of All 58 Parks -->
           <div class="overflow-hidden rounded-xl border border-borderCrisp bg-canvas shadow-sm">
             <div class="max-h-96 overflow-y-auto">
@@ -1079,22 +1195,22 @@ model &lt;- trail_data %&gt;%
           </div>
         </div>
 
-        <!-- 5. AUDITING THE MACHINERY (MODEL DIAGNOSTICS) -->
+        <!-- 5. AUDITING THE MACHINERY (MODEL DIAGNOSTICS & PLOTS) -->
         <div class="mt-14 space-y-6">
           <div class="border-l-4 border-brandPrimary pl-4">
             <span class="text-xs font-bold uppercase tracking-widest text-brandPrimary">Section 04</span>
             <h2 class="font-heading text-2xl font-bold text-inkPrimary">Auditing the Machinery</h2>
           </div>
 
-          <!-- R Code Block 2 -->
+          <!-- R Code Block 2 + Skew Output -->
           <div class="overflow-hidden rounded-xl border border-borderCrisp bg-alabaster">
             <div class="flex items-center justify-between border-b border-borderCrisp bg-slateSurface px-4 py-2.5">
-              <span class="font-mono text-xs font-semibold text-brandPrimary">R • Model Diagnostics</span>
+              <span class="font-mono text-xs font-semibold text-brandPrimary">R Code &amp; Output • Model Diagnostics &amp; Skewness</span>
               <button
                 onclick="copyCodeSnippet('code-diagnostics')"
                 class="rounded-md border border-borderCrisp bg-canvas px-2.5 py-1 text-xs font-medium text-inkSecondary hover:border-brandPrimary hover:text-brandPrimary"
               >
-                Copy R Code
+                Copy Block
               </button>
             </div>
             <pre id="code-diagnostics" class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-inkPrimary"><code>model_diagnostic_info &lt;- broom::augment(model)
@@ -1108,8 +1224,72 @@ car::avPlots(model, terms = ~ . - park_name - route_type)
 ggplot(data = model_diagnostic_info, aes(x = .resid)) +
   geom_density()
 
-model_diagnostic_info %&gt;%
-  summarize(skew = moments::skewness(.resid)) # skew = -1.72</code></pre>
+&gt; model_diagnostic_info %&gt;%
++   summarize(skew = moments::skewness(.resid))
+# A tibble: 1 × 1
+   skew
+  &lt;dbl&gt;
+1 -1.72</code></pre>
+          </div>
+
+          <!-- Diagnostic Plots Grid (Fitted vs. Residual Plot & Residual Density Plot) -->
+          <div class="grid gap-6 md:grid-cols-2">
+            <!-- Plot 1: Fitted vs. Residual Plot -->
+            <div class="overflow-hidden rounded-xl border border-borderCrisp bg-canvas shadow-sm">
+              <div class="border-b border-borderCrisp bg-alabaster px-4 py-3 flex items-center justify-between">
+                <h3 class="font-heading text-xs font-bold text-inkPrimary">Plot 1: Fitted vs. Residuals</h3>
+                <span class="font-mono text-[11px] text-inkSecondary">geom_point()</span>
+              </div>
+              <div class="p-4">
+                <img
+                  src="Project-6-hiking_files/figure-html/unnamed-chunk-9-1.png"
+                  alt="Fitted vs. Residual plot from R for the National Park trail rating model"
+                  onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                  class="mx-auto w-full h-auto rounded-lg border border-borderCrisp"
+                />
+                <div class="hidden rounded-lg border border-dashed border-borderCrisp bg-alabaster p-6 text-center text-xs text-inkSecondary">
+                  R Plot Image: <code class="font-mono text-brandPrimary">Project-6-hiking_files/figure-html/unnamed-chunk-9-1.png</code>
+                </div>
+              </div>
+            </div>
+
+            <!-- Plot 2: Residual Density Plot -->
+            <div class="overflow-hidden rounded-xl border border-borderCrisp bg-canvas shadow-sm">
+              <div class="border-b border-borderCrisp bg-alabaster px-4 py-3 flex items-center justify-between">
+                <h3 class="font-heading text-xs font-bold text-inkPrimary">Plot 2: Residual Density Curve</h3>
+                <span class="font-mono text-[11px] text-inkSecondary">geom_density() • skew = -1.72</span>
+              </div>
+              <div class="p-4">
+                <img
+                  src="Project-6-hiking_files/figure-html/unnamed-chunk-9-3.png"
+                  alt="Residual density plot from R showing left skewness of -1.72"
+                  onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                  class="mx-auto w-full h-auto rounded-lg border border-borderCrisp"
+                />
+                <div class="hidden rounded-lg border border-dashed border-borderCrisp bg-alabaster p-6 text-center text-xs text-inkSecondary">
+                  R Plot Image: <code class="font-mono text-brandPrimary">Project-6-hiking_files/figure-html/unnamed-chunk-9-3.png</code>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plot 3: Added-Variable Plots Panel (car::avPlots) -->
+          <div class="overflow-hidden rounded-xl border border-borderCrisp bg-canvas shadow-sm">
+            <div class="border-b border-borderCrisp bg-alabaster px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-heading text-xs font-bold text-inkPrimary">Plot 3: Added-Variable Plots (Partial Regression Slopes)</h3>
+              <span class="font-mono text-[11px] text-inkSecondary">car::avPlots(model, terms = ~ . - park_name - route_type)</span>
+            </div>
+            <div class="p-4 sm:p-5">
+              <img
+                src="Project-6-hiking_files/figure-html/unnamed-chunk-9-2.png"
+                alt="Added-Variable plots from car::avPlots in R showing partial regression slopes across all 3,197 trails"
+                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                class="mx-auto max-w-full h-auto rounded-lg border border-borderCrisp"
+              />
+              <div class="hidden rounded-lg border border-dashed border-borderCrisp bg-alabaster p-6 text-center text-xs text-inkSecondary">
+                R Plot Image: <code class="font-mono text-brandPrimary">Project-6-hiking_files/figure-html/unnamed-chunk-9-2.png</code>
+              </div>
+            </div>
           </div>
 
           <!-- 4 Diagnostic Cards -->
@@ -1153,16 +1333,15 @@ model_diagnostic_info %&gt;%
                 Having two great hikes next to each other may cause hikers to compare them and give one a lower rating than it would otherwise deserve, so ratings may not be strictly independent.
               </p>
             </div>
-      <!-- Bottom Copyright Row -->
-      <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-borderCrisp pt-6 text-xs text-inkSecondary sm:flex-row">
-        <p>© 2026 Tyler Morehead. All rights reserved.</p>
-        <p>Brigham Young University • Strategic Management &amp; Statistics</p>
+          </div>
+        </div>
+
       </div>
-    </div>
-  </footer>
+    </section>
+  </main>
 
   <!-- =====================================================================
-       JAVASCRIPT: NAVIGATION, RESUME MODAL, PARK RANKINGS TABLE & UTILITIES
+       CONTACT FOOTER (LinkedIn, Resume & Email Only — No GitHub)
   ====================================================================== -->
   <footer id="contact" class="border-t border-borderCrisp bg-alabaster">
     <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
@@ -1219,21 +1398,16 @@ model_diagnostic_info %&gt;%
         </div>
       </div>
 
-      <!-- Bottom Copyright & Standalone File Download Row -->
+      <!-- Bottom Copyright Row -->
       <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-borderCrisp pt-6 text-xs text-inkSecondary sm:flex-row">
         <p>© 2026 Tyler Morehead. All rights reserved.</p>
-        <button
-          onclick="downloadPortfolioHTML()"
-          class="inline-flex items-center gap-1.5 font-semibold text-brandPrimary hover:text-brandHover transition-colors"
-        >
-          <span>Download index.html</span>
-        </button>
+        <p>Brigham Young University • Strategic Management &amp; Statistics</p>
       </div>
     </div>
   </footer>
 
   <!-- =====================================================================
-       JAVASCRIPT: NAVIGATION, RESUME MODAL, PARK RANKINGS TABLE & DOWNLOAD
+       JAVASCRIPT: NAVIGATION, RESUME MODAL, PARK RANKINGS TABLE & UTILITIES
   ====================================================================== -->
   <script>
     // Complete 58 National Parks Ranked by Expected Rating (emmeans from Project 6 hiking.html)
