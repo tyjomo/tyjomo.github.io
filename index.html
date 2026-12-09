@@ -1017,10 +1017,10 @@ model &lt;- trail_data %&gt;%
                 onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
                 class="mx-auto max-w-full h-auto rounded-lg border border-borderCrisp"
               />
-              <div class="hidden rounded-lg border border-dashed border-borderCrisp bg-alabaster p-6 text-center text-xs text-inkSecondary">
+              <div class="hidden rounded-lg border border-dashed border-borderCrisp bg-alabaster p-6 text-center text-sm text-inkSecondary">
                 R Plot Image: <code class="font-mono text-brandPrimary">Project-6-hiking_files/figure-html/unnamed-chunk-4-1.png</code> (place the <code class="font-mono">Project-6-hiking_files</code> folder next to <code class="font-mono">index.html</code> to display).
               </div>
-              <p class="mt-3 text-xs leading-relaxed text-inkSecondary">
+              <p class="mt-4 text-base leading-relaxed text-inkSecondary">
                 The interaction between route type and having views was not statistically significant (α = 0.05, p = 0.0767). Whether a trail has views affects its rating similarly across route types, though note the crossing lines near point-to-point trails which hints at a slight interaction.
               </p>
             </div>
@@ -1057,7 +1057,7 @@ $contrasts
 
 Results are averaged over the levels of: park_name, has_waterfall, has_wildlife, has_views 
 P value adjustment: tukey method for comparing a family of 3 estimates</code></pre>
-            <div class="border-t border-borderCrisp bg-canvas px-5 py-3.5 text-sm leading-relaxed text-inkSecondary">
+            <div class="border-t border-borderCrisp bg-canvas px-5 py-4 text-base leading-relaxed text-inkSecondary">
               If two trails share identical profiles, the model expects a <strong class="text-inkPrimary">loop</strong> trail to gain a rating of <strong class="text-brandPrimary">4.29</strong> out of 5 while <strong class="text-inkPrimary">out-and-back</strong> trails are expected to get <strong class="text-brandPrimary">4.21</strong> (a statistically significant difference of 0.08, p = 0.0208). However, <strong class="text-inkPrimary">point-to-point</strong> trails are the crowd favorite at <strong class="text-brandPrimary">4.50</strong>.
             </div>
           </div>
@@ -1122,7 +1122,7 @@ route_type = out and back:
 route_type = point to point:
  contrast     estimate     SE   df t.ratio p.value
  FALSE - TRUE   0.1117 0.1210 3128   0.921  0.3571</code></pre>
-            <div class="border-t border-borderCrisp bg-canvas px-5 py-3.5 text-sm leading-relaxed text-inkSecondary">
+            <div class="border-t border-borderCrisp bg-canvas px-5 py-4 text-base leading-relaxed text-inkSecondary">
               A hike with a <strong class="text-inkPrimary">waterfall</strong> scores <strong class="text-brandPrimary">0.0631 higher</strong> than hikes without waterfalls (p = 0.0091). Having <strong class="text-inkPrimary">wildlife</strong> is not statistically significant (p = 0.4706), and having <strong class="text-inkPrimary">views</strong> is only statistically significant on <strong class="text-inkPrimary">out-and-back</strong> hikes, where views increase expected ratings by <strong class="text-brandPrimary">0.1532</strong> (p &lt; 0.0001).
             </div>
           </div>
